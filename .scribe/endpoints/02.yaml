@@ -1,0 +1,422 @@
+name: 'Gestão de Equipas'
+description: |-
+
+  APIs para criar e gerir equipas.
+endpoints:
+  -
+    httpMethods:
+      - GET
+    uri: api/teams
+    metadata:
+      groupName: 'Gestão de Equipas'
+      groupDescription: |-
+
+        APIs para criar e gerir equipas.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Listar Equipas do Utilizador'
+      description: 'Retorna uma lista de todas as equipas das quais o utilizador autenticado é membro.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
+    uri: api/teams
+    metadata:
+      groupName: 'Gestão de Equipas'
+      groupDescription: |-
+
+        APIs para criar e gerir equipas.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Criar Nova Equipa'
+      description: 'Cria uma nova equipa e define o utilizador autenticado como o capitão.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: 'O nome da equipa.'
+        required: true
+        example: '"Os Invencíveis"'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      name: '"Os Invencíveis"'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/teams/{id}'
+    metadata:
+      groupName: 'Gestão de Equipas'
+      groupDescription: |-
+
+        APIs para criar e gerir equipas.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Exibir Equipa'
+      description: 'Retorna os detalhes de uma equipa específica, incluindo o capitão e os membros.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the team.'
+        required: true
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      team:
+        name: team
+        description: 'O ID da equipa.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      id: 17
+      team: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/teams/{id}'
+    metadata:
+      groupName: 'Gestão de Equipas'
+      groupDescription: |-
+
+        APIs para criar e gerir equipas.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Atualizar Equipa'
+      description: 'Atualiza o nome de uma equipa. Apenas o capitão pode fazer isso.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the team.'
+        required: true
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      team:
+        name: team
+        description: 'O ID da equipa.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      id: 17
+      team: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        name: name
+        description: 'O novo nome da equipa.'
+        required: true
+        example: '"Os Campeões"'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      name: '"Os Campeões"'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/teams/{id}'
+    metadata:
+      groupName: 'Gestão de Equipas'
+      groupDescription: |-
+
+        APIs para criar e gerir equipas.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Apagar Equipa'
+      description: 'Apaga uma equipa permanentemente. Apenas o capitão pode fazer isso.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The ID of the team.'
+        required: true
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      team:
+        name: team
+        description: 'O ID da equipa.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      id: 17
+      team: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
+    uri: 'api/teams/{team_id}/members'
+    metadata:
+      groupName: 'Gestão de Equipas'
+      groupDescription: |-
+
+        APIs para criar e gerir equipas.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Adicionar Membro'
+      description: 'Adiciona um novo membro a uma equipa. Apenas o capitão pode fazer isso.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      team_id:
+        name: team_id
+        description: 'The ID of the team.'
+        required: true
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      team:
+        name: team
+        description: 'O ID da equipa.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      team_id: 17
+      team: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        name: email
+        description: 'O email do utilizador a ser adicionado.'
+        required: true
+        example: '"membro@exemplo.com"'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      email: '"membro@exemplo.com"'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/teams/{team_id}/members/{user_id}'
+    metadata:
+      groupName: 'Gestão de Equipas'
+      groupDescription: |-
+
+        APIs para criar e gerir equipas.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Remover Membro'
+      description: 'Remove um membro de uma equipa. Apenas o capitão pode fazer isso.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      team_id:
+        name: team_id
+        description: 'The ID of the team.'
+        required: true
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      user_id:
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      team:
+        name: team
+        description: 'O ID da equipa.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      user:
+        name: user
+        description: 'O ID do utilizador a ser removido.'
+        required: true
+        example: 2
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      team_id: 17
+      user_id: 17
+      team: 1
+      user: 2
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []

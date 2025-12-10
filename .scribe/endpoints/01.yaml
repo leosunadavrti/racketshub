@@ -1,0 +1,195 @@
+name: 'Gestão de Perfil'
+description: |-
+
+  APIs para gerenciar o perfil do usuário autenticado.
+endpoints:
+  -
+    httpMethods:
+      - GET
+    uri: api/profile
+    metadata:
+      groupName: 'Gestão de Perfil'
+      groupDescription: |-
+
+        APIs para gerenciar o perfil do usuário autenticado.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Exibir Perfil'
+      description: 'Retorna os detalhes do perfil do usuário atualmente autenticado.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+          "id": 1,
+          "user_id": 1,
+          "bio": "Jogador de tênis amador.",
+          "photo_url": null,
+          "attributes": {
+          "peso": "80kg",
+          "altura": "1.80m",
+          "mao_dominante": "destro"
+          },
+          "settings": {
+          "notificacoes_email": true
+          },
+          "created_at": "2025-08-06T12:18:00.000000Z",
+          "updated_at": "2025-08-06T12:18:00.000000Z"
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - PUT
+    uri: api/profile
+    metadata:
+      groupName: 'Gestão de Perfil'
+      groupDescription: |-
+
+        APIs para gerenciar o perfil do usuário autenticado.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Atualizar Perfil'
+      description: 'Permite que o usuário autenticado atualize os dados do seu perfil.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      bio:
+        name: bio
+        description: 'nullable A biografia do jogador.'
+        required: false
+        example: '"Apaixonado por Padel."'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        custom: []
+      attributes:
+        name: attributes
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      settings:
+        name: settings
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      attributes.peso:
+        name: attributes.peso
+        description: 'nullable O peso do jogador.'
+        required: false
+        example: '"85kg"'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      attributes.altura:
+        name: attributes.altura
+        description: 'nullable A altura do jogador.'
+        required: false
+        example: '"1.82m"'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      attributes.mao_dominante:
+        name: attributes.mao_dominante
+        description: 'nullable A mão dominante do jogador.'
+        required: false
+        example: '"canhoto"'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      settings.notificacoes_email:
+        name: settings.notificacoes_email
+        description: 'nullable Preferência de notificação.'
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      bio: '"Apaixonado por Padel."'
+      attributes:
+        peso: '"85kg"'
+        altura: '"1.82m"'
+        mao_dominante: '"canhoto"'
+      settings:
+        notificacoes_email: false
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+          "message": "Perfil atualizado com sucesso.",
+          "profile": {
+          "id": 1,
+          "user_id": 1,
+          "bio": "Apaixonado por Padel.",
+          "photo_url": null,
+          "attributes": {
+          "peso": "85kg",
+          "altura": "1.82m",
+          "mao_dominante": "canhoto"
+          },
+          "settings": {
+          "notificacoes_email": false
+          },
+          "created_at": "2025-08-06T12:18:00.000000Z",
+          "updated_at": "2025-08-06T12:25:00.000000Z"
+          }
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []

@@ -1,0 +1,147 @@
+name: 'Gestão de Duplas'
+description: |-
+
+  APIs para criar e gerir duplas de jogadores.
+endpoints:
+  -
+    httpMethods:
+      - POST
+    uri: api/doubles
+    metadata:
+      groupName: 'Gestão de Duplas'
+      groupDescription: |-
+
+        APIs para criar e gerir duplas de jogadores.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Formar Nova Dupla'
+      description: 'Cria uma nova dupla entre o utilizador autenticado e outro utilizador, especificado pelo email.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      partner_email:
+        name: partner_email
+        description: 'O email do parceiro para formar a dupla.'
+        required: true
+        example: '"parceiro@exemplo.com"'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      partner_email: '"parceiro@exemplo.com"'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - GET
+    uri: api/doubles
+    metadata:
+      groupName: 'Gestão de Duplas'
+      groupDescription: |-
+
+        APIs para criar e gerir duplas de jogadores.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Listar Duplas do Utilizador'
+      description: 'Retorna uma lista de todas as duplas das quais o utilizador autenticado faz parte.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/doubles/{double_id}'
+    metadata:
+      groupName: 'Gestão de Duplas'
+      groupDescription: |-
+
+        APIs para criar e gerir duplas de jogadores.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Desfazer Dupla'
+      description: 'Apaga uma parceria de dupla. Apenas um dos membros da dupla pode fazer isso.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      double_id:
+        name: double_id
+        description: 'The ID of the double.'
+        required: true
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      double:
+        name: double
+        description: 'O ID da dupla a ser desfeita.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      double_id: 17
+      double: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
